@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Find Your Dream Job</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 40px; }
+        header h1 { font-size: 42px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        header p { font-size: 18px; opacity: 0.9; }
+        .job-list { display: flex; flex-direction: column; gap: 20px; }
+        .job-card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); transition: transform 0.3s, box-shadow 0.3s; }
+        .job-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+        .job-title { font-size: 22px; color: #2c3e50; margin-bottom: 8px; cursor: pointer; }
+        .job-title:hover { color: #667eea; }
+        .job-company { color: #667eea; font-weight: 600; font-size: 16px; margin-bottom: 5px; }
+        .job-location { color: #7f8c8d; font-size: 14px; margin-bottom: 15px; }
+        .job-description { color: #555; line-height: 1.6; margin-bottom: 15px; }
+        .apply-btn { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600; cursor: pointer; border: none; transition: transform 0.2s; }
+        .apply-btn:hover { transform: scale(1.05); }
+
+        /* Modal Styles */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; overflow-y: auto; padding: 20px; }
+        .modal-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+        .modal-content { background: white; border-radius: 12px; padding: 35px; max-width: 700px; width: 100%; margin: 40px auto; position: relative; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: #999; }
+        .close-btn:hover { color: #333; }
+        .job-info { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+        .job-info h2 { color: #2c3e50; margin-bottom: 10px; }
+        .job-info .company { color: #667eea; font-weight: 600; }
+        .job-info .location { color: #7f8c8d; font-size: 14px; margin-top: 5px; }
+        .job-info .requirements { margin-top: 15px; padding-top: 15px; border-top: 1px solid #dee2e6; white-space: pre-line; }
+        .modal-content h1 { color: #2c3e50; margin-bottom: 30px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: #2c3e50; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: #667eea; }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .submit-btn { width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border: none; border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
+        .submit-btn:hover { transform: scale(1.02); }
+
+        /* Success Message */
+        .success-message { display: none; text-align: center; padding: 40px; }
+        .success-message.active { display: block; }
+        .success-icon { font-size: 60px; margin-bottom: 20px; }
+        .success-message h1 { color: #2c3e50; margin-bottom: 15px; }
+        .success-message .job-title { color: #667eea; font-size: 18px; margin-bottom: 25px; }
+        .success-message p { color: #7f8c8d; line-height: 1.6; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Job Portal</h1>
+            <p>Find your dream job and apply directly</p>
+        </header>
+        
+        <div class="job-list">
+            <!-- Job 1 -->
+            <div class="job-card">
+                <h2 class="job-title" onclick="openModal(1)">Python Developer</h2>
+                <div class="job-company">TechCorp</div>
+                <div class="job-location">📍 Remote</div>
+                <p class="job-description">Looking for a Python developer with Flask experience. Must be proficient in Python, Flask, and REST APIs.</p>
+                <button class="apply-btn" onclick="openModal(1)">Apply Now</button>
+            </div>
+            
+            <!-- Job 2 -->
+            <div class="job-card">
+                <h2 class="job-title" onclick="openModal(2)">Web Developer</h2>
+                <div class="job-company">WebSolutions</div>
+                <div class="job-location">📍 New York, NY</div>
+                <p class="job-description">Full-stack web developer needed. Work on modern web applications using React and Node.js.</p>
+                <button class="apply-btn" onclick="openModal(2)">Apply Now</button>
+            </div>
+            
+            <!-- Job 3 -->
+            <div class="job-card">
+                <h2 class="job-title" onclick="openModal(3)">Data Analyst</h2>
+                <div class="job-company">DataInsights</div>
+                <div class="job-location">📍 San Francisco, CA</div>
+                <p class="job-description">Analyze data and create reports. Help businesses make data-driven decisions.</p>
+                <button class="apply-btn" onclick="openModal(3)">Apply Now</button>
+            </div>
+            
+            <!-- Job 4 -->
+            <div class="job-card">
+                <h2 class="job-title" onclick="openModal(4)">Software Engineer</h2>
+                <div class="job-company">InnovateTech</div>
+                <div class="job-location">📍 Austin, TX</div>
+                <p class="job-description">Build scalable applications. Work on cloud-native solutions and microservices.</p>
+                <button class="apply-btn" onclick="openModal(4)">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div class="modal-overlay" id="applicationModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <!-- Form -->
+            <div id="applicationForm">
+                <div class="job-info">
+                    <h2 id="modalJobTitle">Python Developer</h2>
+                    <div class="company" id="modalJobCompany">TechCorp</div>
+                    <div class="location" id="modalJobLocation">📍 Remote</div>
+                    <div class="requirements" id="modalJobRequirements"><strong>Requirements:</strong><br>• 2+ years Python experience<br>• Flask or Django knowledge<br>• REST API development<br>• Database design skills</div>
+                </div>
+                
+                <h1>Job Application Form</h1>
+                
+                <form onsubmit="submitApplication(event)">
+                    <input type="hidden" id="jobId" name="jobId">
+                    
+                    <div class="form-group">
+                        <label for="full_name">Full Name *</label>
+                        <input type="text" id="full_name" name="full_name" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">Years of Experience *</label>
+                        <select id="experience" name="experience" required>
+                            <option value="">Select experience</option>
+                            <option value="0-1">0-1 years</option>
+                            <option value="1-2">1-2 years</option>
+                            <option value="2-3">2-3 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="5+">5+ years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skills">Skills & Technologies</label>
+                        <textarea id="skills" name="skills" placeholder="List your relevant skills (e.g., Python, Flask, SQL, etc.)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cover_letter">Cover Letter / Message</label>
+                        <textarea id="cover_letter" name="cover_letter" placeholder="Tell us why you're a great fit for this role..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Application</button>
+                </form>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">✅</div>
+                <h1>Application Submitted!</h1>
+                <div class="job-title" id="successJobTitle">Python Developer at TechCorp</div>
+                <p>Thank you for applying! We have received your application and will review it shortly. We will contact you if your qualifications match our requirements.</p>
+                <button class="apply-btn" onclick="closeModal()">Browse More Jobs</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Job data
+        const jobs = {
+            1: { title: "Python Developer", company: "TechCorp", location: "📍 Remote", requirements: "• 2+ years Python experience\n• Flask or Django knowledge\n• REST API development\n• Database design skills" },
+            2: { title: "Web Developer", company: "WebSolutions", location: "📍 New York, NY", requirements: "• HTML, CSS, JavaScript\n• React or Vue.js\n• Node.js backend\n• Git version control" },
+            3: { title: "Data Analyst", company: "DataInsights", location: "📍 San Francisco, CA", requirements: "• SQL expertise\n• Python/R for data analysis\n• Tableau or Power BI\n• Statistical analysis" },
+            4: { title: "Software Engineer", company: "InnovateTech", location: "📍 Austin, TX", requirements: "• Object-oriented programming\n• Cloud platforms (AWS/Azure)\n• Microservices architecture\n• Agile methodology" }
+        };
+
+        function openModal(jobId) {
+            const job = jobs[jobId];
+            document.getElementById('jobId').value = jobId;
+            document.getElementById('modalJobTitle').textContent = job.title;
+            document.getElementById('modalJobCompany').textContent = job.company;
+            document.getElementById('modalJobLocation').textContent = job.location;
+            document.getElementById('modalJobRequirements').innerHTML = '<strong>Requirements:</strong><br>' + job.requirements.replace(/\n/g, '<br>');
+            document.getElementById('successJobTitle').textContent = job.title + ' at ' + job.company;
+            
+            document.getElementById('applicationForm').style.display = 'block';
+            document.getElementById('successMessage').classList.remove('active');
+            document.getElementById('applicationModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('applicationModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            // Reset form
+            document.querySelector('form').reset();
+        }
+
+        function submitApplication(event) {
+            event.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                jobId: document.getElementById('jobId').value,
+                jobTitle: document.getElementById('modalJobTitle').textContent,
+                company: document.getElementById('modalJobCompany').textContent,
+                fullName: document.getElementById('full_name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                experience: document.getElementById('experience').value,
+                skills: document.getElementById('skills').value,
+                coverLetter: document.getElementById('cover_letter').value
+            };
+            
+            // Log to console (in production, send to server)
+            console.log('Application Submitted:', formData);
+            alert('Application submitted successfully! Check console for details.');
+            
+            // Show success message
+            document.getElementById('applicationForm').style.display = 'none';
+            document.getElementById('successMessage').classList.add('active');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('applicationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
